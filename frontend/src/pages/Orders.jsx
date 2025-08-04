@@ -14,26 +14,28 @@ export default function Orders() {
   }
 
   return (
-    <div className="p-4">
-      <h2 className="text-xl font-bold mb-4">Orders</h2>
-      <table className="min-w-full border">
-        <thead>
-          <tr>
-            <th className="border px-2">Customer</th>
-            <th className="border px-2">Total</th>
-            <th className="border px-2">Status</th>
-          </tr>
-        </thead>
-        <tbody>
-          {orders.map((order) => (
-            <tr key={order._id}>
-              <td className="border px-2">{order.customerName}</td>
-              <td className="border px-2">{order.total}</td>
-              <td className="border px-2">{order.status}</td>
+    <div className="p-8">
+      <h2 className="text-2xl font-bold mb-4">הזמנות</h2>
+      <div className="bg-white p-4 rounded shadow">
+        <table className="min-w-full border">
+          <thead>
+            <tr className="bg-gray-100">
+              <th className="border px-2 text-right">לקוח</th>
+              <th className="border px-2 text-right">סכום כולל</th>
+              <th className="border px-2 text-right">סטטוס</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {orders.map((order) => (
+              <tr key={order._id} className="odd:bg-gray-50">
+                <td className="border px-2 text-right">{order.customerName}</td>
+                <td className="border px-2 text-right">{order.total}</td>
+                <td className="border px-2 text-right">{order.status}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }
